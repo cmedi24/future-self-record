@@ -245,6 +245,10 @@ def create_download_filename(record_date: date) -> str:
     return f"future_self_record_{record_date.strftime('%Y%m%d')}.md"
 
 
+def create_text_download_filename(record_date: date) -> str:
+    return f"future_self_record_{record_date.strftime('%Y%m%d')}.txt"
+
+
 def create_scores_csv(scores: dict[str, int], memos: dict[str, str]) -> bytes:
     buffer = io.StringIO()
     writer = csv.writer(buffer)
@@ -441,6 +445,13 @@ def main() -> None:
             data=st.session_state.generated_result.encode("utf-8-sig"),
             file_name=create_download_filename(inputs["record_date"]),
             mime="text/markdown",
+            use_container_width=True,
+        )
+        st.download_button(
+            "완성본 TXT 다운로드",
+            data=st.session_state.generated_result.encode("utf-8-sig"),
+            file_name=create_text_download_filename(inputs["record_date"]),
+            mime="text/plain",
             use_container_width=True,
         )
         st.download_button(

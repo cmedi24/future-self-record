@@ -298,9 +298,9 @@ def render_sidebar() -> tuple[pd.DataFrame, str]:
 
     st.sidebar.header("사용 방법")
     st.sidebar.markdown(
-        "1. 오늘 기록과 자기진단 점수를 입력하세요.\n"
-        "2. 필요하면 샘플 기록이나 TXT/MD/CSV 파일을 불러오세요.\n"
-        "3. 결과 생성 버튼을 누른 뒤 미리보기와 다운로드를 확인하세요."
+        "1. 미래의 내가 돌아봤을 때 도움이 될 오늘의 기록을 입력하세요.\n"
+        "2. 오늘의 감정, 컨디션, 자기진단 점수를 함께 남기세요.\n"
+        "3. 결과 생성 버튼을 누른 뒤 완성본을 확인하고 다운로드하세요."
     )
 
     st.sidebar.info(
@@ -327,6 +327,7 @@ def render_sidebar() -> tuple[pd.DataFrame, str]:
 
 def render_record_inputs() -> dict:
     st.subheader("오늘 기록")
+    st.caption("이 앱은 단순한 일기장이 아니라, 미래의 내가 오늘의 나를 이해하고 다시 힘을 얻도록 돕는 기록을 만드는 곳입니다.")
     col_date, col_emotion, col_condition = st.columns([1.1, 1, 1])
     with col_date:
         record_date = st.date_input("기록 날짜", value=date.today())
@@ -336,10 +337,10 @@ def render_record_inputs() -> dict:
         condition_score = st.slider("컨디션 점수", 1, 5, 3)
 
     record_text = st.text_area(
-        "오늘 있었던 일과 생각",
+        "미래의 내가 돌아봤을 때 도움이 될 오늘의 기록",
         key="record_text",
         height=230,
-        placeholder="오늘 있었던 일, 감정, 고민, 배운 점을 편하게 적어 주세요.",
+        placeholder="예: 오늘 있었던 일, 왜 힘들었는지, 무엇을 배웠는지, 미래의 내가 기억했으면 하는 단서를 적어 주세요.",
     )
 
     with st.expander("회고 질문 보기", expanded=True):
@@ -454,11 +455,11 @@ def main() -> None:
     csv_df, _ = render_sidebar()
 
     st.title(APP_TITLE)
-    st.write("오늘의 기록을 미래의 내가 다시 읽을 수 있는 하루 회고문으로 정리합니다.")
+    st.write("미래의 내가 돌아봤을 때 나에게 도움이 되는 오늘의 기록을 남기고, 다시 읽기 쉬운 하루 회고문으로 정리합니다.")
 
     with st.container():
         st.markdown(
-            "민감한 개인정보는 적지 않는 것을 권장합니다. 감정이 매우 힘들거나 위험하다고 느껴지면 주변 사람이나 전문가에게 도움을 요청하세요."
+            "오늘의 기록은 미래의 내가 나를 이해하는 단서가 됩니다. 민감한 개인정보는 적지 않는 것을 권장하며, 감정이 매우 힘들거나 위험하다고 느껴지면 주변 사람이나 전문가에게 도움을 요청하세요."
         )
 
     inputs = render_record_inputs()

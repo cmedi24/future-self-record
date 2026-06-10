@@ -346,20 +346,61 @@ def render_record_inputs() -> dict:
         for question in GUIDING_QUESTIONS:
             st.markdown(f"- {question}")
 
-    st.subheader("핵심 메모")
+    st.subheader("미래의 나를 위한 핵심 정리")
+    st.caption("나중에 다시 읽었을 때 도움이 되도록, 오늘의 장면과 이유, 내일의 작은 행동을 짧게 남겨 보세요.")
     col_left, col_right = st.columns(2)
     with col_left:
-        memorable = st.text_input("오늘 가장 기억나는 장면", key="memorable")
-        emotion = st.text_input("오늘의 감정 메모", key="emotion")
-        condition = st.text_input("오늘의 컨디션 메모", key="condition")
-        concern = st.text_input("오늘의 생각 또는 고민", key="concern")
-        thanks = st.text_input("오늘 한 일 또는 고마운 점", key="thanks")
+        memorable = st.text_input(
+            "미래의 내가 기억했으면 하는 장면",
+            key="memorable",
+            placeholder="예: 퇴근길에 잠깐 산책하며 마음이 풀린 순간",
+        )
+        emotion = st.text_input(
+            "그때 느낀 감정과 이유",
+            key="emotion",
+            placeholder="예: 불안했지만, 할 일을 정리하니 조금 가벼워졌다",
+        )
+        condition = st.text_input(
+            "몸과 마음 상태",
+            key="condition",
+            placeholder="예: 잠이 부족해서 피곤했지만 오후에는 조금 회복됐다",
+        )
+        concern = st.text_input(
+            "지금 나를 붙잡는 고민",
+            key="concern",
+            placeholder="예: 공부를 미루는 습관과 돈을 충동적으로 쓰는 것",
+        )
+        thanks = st.text_input(
+            "오늘의 나에게 고마운 점",
+            key="thanks",
+            placeholder="예: 완벽하지 않아도 기록을 남긴 점",
+        )
     with col_right:
-        learned = st.text_input("오늘 배운 점", key="learned")
-        regret = st.text_input("오늘 아쉬웠던 점", key="regret")
-        wish = st.text_input("내일 꼭 해야 할 일", key="wish")
-        caution = st.text_input("내일 조심해야 할 것", key="caution")
-        future_message = st.text_input("미래의 나에게 남길 한 문장", key="future_message")
+        learned = st.text_input(
+            "오늘 배운 점",
+            key="learned",
+            placeholder="예: 작은 시작이라도 하면 마음이 덜 무거워진다",
+        )
+        regret = st.text_input(
+            "다음에는 다르게 해보고 싶은 점",
+            key="regret",
+            placeholder="예: 피곤할 때 바로 휴대폰을 보기보다 10분 쉬기",
+        )
+        wish = st.text_input(
+            "내일의 가장 작은 실행",
+            key="wish",
+            placeholder="예: 25분 공부하고 10분 산책하기",
+        )
+        caution = st.text_input(
+            "내일의 나에게 미리 알려줄 조심할 점",
+            key="caution",
+            placeholder="예: 피곤할수록 충동구매를 조심하기",
+        )
+        future_message = st.text_input(
+            "미래의 나에게 남길 한 문장",
+            key="future_message",
+            placeholder="예: 오늘의 너는 느렸지만 멈추지는 않았다",
+        )
 
     return {
         "record_date": record_date,
